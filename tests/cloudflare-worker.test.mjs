@@ -94,3 +94,11 @@ test('product pages and sitemap expose search-engine metadata and reject unknown
   assert.match(await sitemap.text(), /https:\/\/store\.example\/products\/linen/);
   assert.equal((await worker.fetch(new Request('https://store.example/products/missing'), env)).status, 404);
 });
+
+test('old and www addresses redirect to the primary domain and preserve product URLs', async () => {
+  for (const hostname of ['www.dreamwallstudiostore.com', 'dream-walls-cloudflare.dreamwallsca.workers.dev']) {
+    const response = await worker.fetch(new Request(`https://${hostname}/products/linen?ref=test`), { PUBLIC_ORIGIN: 'https://dreamwallstudiostore.com' });
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), 'https://dreamwallstudiostore.com/products/linen?ref=test');
+  }
+});

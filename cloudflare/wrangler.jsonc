@@ -3,7 +3,9 @@
   "name": "dream-walls-cloudflare",
   "main": "worker.mjs",
   "compatibility_date": "2026-01-01",
+  "workers_dev": true,
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [ { "pattern": "dreamwallstudiostore.com", "custom_domain": true }, { "pattern": "www.dreamwallstudiostore.com", "custom_domain": true } ],
   "d1_databases": [ { "binding": "DB", "database_name": "dream-walls-store", "database_id": "04e91b2f-33c1-4ebc-baa7-8b0525797447" } ],
-  "vars": { "PUBLIC_ORIGIN": "https://dream-walls-cloudflare.dreamwallsca.workers.dev" }
+  "vars": { "PUBLIC_ORIGIN": "https://dreamwallstudiostore.com" }
 }

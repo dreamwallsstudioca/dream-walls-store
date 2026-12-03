@@ -100,6 +100,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      if (['dream-walls-cloudflare.dreamwallsca.workers.dev', 'www.dreamwallstudiostore.com'].includes(url.hostname) && env.PUBLIC_ORIGIN === 'https://dreamwallstudiostore.com' && ['GET', 'HEAD'].includes(request.method)) {
+        return Response.redirect(`${env.PUBLIC_ORIGIN}${url.pathname}${url.search}`, 301);
+      }
       if (url.pathname === '/api/catalog' && request.method === 'GET') {
         const products = await env.DB.prepare('SELECT id, slug, name, description, image_url, specifications FROM products WHERE active = 1 ORDER BY id').all();
         const variants = await env.DB.prepare('SELECT id, product_id, label, price_cents FROM product_variants WHERE active = 1 ORDER BY product_id, id').all();
