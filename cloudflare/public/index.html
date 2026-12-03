@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore textured wallpapers and order a sample from Dream Walls Studio.">
+  <title>Dream Walls Studio | Textured Wallpaper</title>
+  <link rel="stylesheet" href="/store.css">
+  <script src="/store.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement">Thoughtful textures for beautiful spaces</div>
+  <header class="header">
+    <a class="brand" href="/" aria-label="Dream Walls Studio home">DREAM WALLS <span>STUDIO</span></a>
+    <nav aria-label="Main navigation"><a href="/#catalog">Shop wallpaper</a><a href="mailto:dreamwallsca@gmail.com">Contact</a></nav>
+    <button class="cart-button" id="open-cart" type="button">Cart <span id="cart-count">0</span></button>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero"><div><p class="eyebrow">A MORE BEAUTIFUL EVERYDAY</p><h1>Walls worth coming home to.</h1><p>Considered textures and timeless tones for spaces that feel like you.</p><a class="primary" href="#catalog">Explore the collection</a></div></section>
+    <div id="detail" class="section" hidden aria-live="polite"></div>
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow">THE WALLPAPER EDIT</p><h2 id="catalog-title">Find your texture</h2></div><p>Explore the collection by color, finish, or name.</p></div>
+      <div class="filters"><label for="search">Search wallpaper<input id="search" type="search" list="suggestions" placeholder="Search by name, color or texture"></label><datalist id="suggestions"></datalist><label for="filter">Collection<select id="filter"><option value="">All collections</option></select></label><label for="color">Color<select id="color"><option value="">All colors</option></select></label></div>
+      <p id="catalog-status" role="status">Loading the collection…</p>
+      <div class="grid" id="product-grid"></div>
+    </section>
+  </main>
+  <footer><div><a class="brand" href="/">DREAM WALLS <span>STUDIO</span></a><p>Thoughtful wallpaper for rooms that feel like home.</p></div><div><strong>Need help?</strong><p><a href="mailto:dreamwallsca@gmail.com">Contact us</a></p></div></footer>
+  <dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-header"><h2 id="cart-title">Your cart</h2><button type="button" id="close-cart" aria-label="Close cart">×</button></div><div id="cart-items"></div><p class="total">Subtotal <strong id="cart-total">$0.00</strong></p><button class="primary" type="button" id="checkout-start">Continue to checkout</button><form id="checkout-form" hidden><h3>Contact and delivery</h3><label>Full name<input name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="500" required></textarea></label><fieldset><legend>Test payment method</legend><label><input type="radio" name="provider" value="paypal" checked> PayPal sandbox</label><label><input type="radio" name="provider" value="authorize"> Authorize.Net sandbox</label></fieldset><button class="primary" type="submit">Continue to secure test payment</button></form><p id="checkout-status" role="status" aria-live="polite"></p></dialog>
+  <dialog id="zoom" aria-label="Enlarged wallpaper image"><button id="close-zoom" type="button" aria-label="Close image">×</button><img id="zoom-image" src="/assets/product-placeholder.svg" alt=""></dialog>
+</body>
+</html>

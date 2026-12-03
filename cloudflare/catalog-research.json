@@ -1,0 +1,26 @@
+{
+  "note": "Research draft only. Product images, actual variant prices and availability must be verified before this can be used for checkout.",
+  "source": "https://www.plainwallpaper.com/collections/all",
+  "products": [
+    {"code":"PW3021019","name":"Ash Gray Linen Texture Wallpaper"},
+    {"code":"PW323602","name":"Beige Grasscloth Texture Wallpaper"},
+    {"code":"PW293104","name":"Beige Limewash Texture Wallpaper"},
+    {"code":"PW283334","name":"Beige Linen Plaster Texture Wallpaper"},
+    {"code":"PW281164","name":"Beige Raffia Texture Wallpaper"},
+    {"code":"PW302015","name":"Beige Shiny Limewash Texture Wallpaper"},
+    {"code":"PW255002","name":"Beige Tweed Texture Wallpaper"},
+    {"code":"PW2600054","name":"Beige Vertical Lines Texture Wallpaper"},
+    {"code":"PW293826","name":"Beige Vertical Shimmer Plaster Texture Wallpaper"},
+    {"code":"PW3021010","name":"Blue Gray Linen Texture Wallpaper"},
+    {"code":"PW3021013","name":"Blush Beige Linen Texture Wallpaper"},
+    {"code":"PW323604","name":"Brown Grasscloth Texture Wallpaper"},
+    {"code":"PW283337","name":"Brown Linen Plaster Texture Wallpaper"},
+    {"code":"PW302017","name":"Brown Shiny Limewash Texture Wallpaper"},
+    {"code":"PW255001","name":"Light Beige Tweed Texture Wallpaper"},
+    {"code":"PW3021017","name":"Ivory White Linen Texture Wallpaper"},
+    {"code":"PW302105","name":"Natural Linen Texture Wallpaper"},
+    {"code":"PW293103","name":"Light Beige Limewash Texture Wallpaper"},
+    {"code":"PW3021018","name":"Warm Cream Linen Texture Wallpaper"},
+    {"code":"PW302104","name":"Light Greige Linen Texture Wallpaper"}
+  ]
+}
