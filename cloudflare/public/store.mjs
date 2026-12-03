@@ -37,6 +37,7 @@ function renderDetail() {
   const back = node('a', 'All wallpaper'); back.href = '/#catalog'; area.append(back);
   const wrap = node('div', undefined, 'product-detail'), gallery = node('div'), imageButton = node('button', undefined, 'image-button'); imageButton.type = 'button'; imageButton.setAttribute('aria-label', `Enlarge ${product.name} image`);
   const image = productImage(product); image.loading = 'eager'; imageButton.append(image);
+  imageButton.addEventListener('pointermove', event => { if (event.pointerType !== 'mouse') return; const box = imageButton.getBoundingClientRect(); image.style.transformOrigin = `${(event.clientX - box.left) / box.width * 100}% ${(event.clientY - box.top) / box.height * 100}%`; });
   imageButton.addEventListener('click', () => { $('#zoom-image').src = image.src; $('#zoom-image').alt = image.alt; $('#zoom').showModal(); });
   const copy = node('div'); copy.append(node('p', 'DREAM WALLS STUDIO', 'eyebrow'), node('h1', product.name), node('p', product.description));
   const variants = productVariants(product);
@@ -49,7 +50,7 @@ function renderDetail() {
   const spec = details(product), list = node('dl', undefined, 'specs');
   for (const [key, value] of Object.entries(spec)) { if (typeof value !== 'string' || !value) continue; list.append(node('dt', key.replaceAll('_', ' ')), node('dd', value)); }
   if (list.children.length) copy.append(list);
-  gallery.append(imageButton);
+  gallery.append(imageButton, node('p', 'Hover to zoom or select the image to enlarge.', 'zoom-help'));
   const images = state.images.filter(item => item.product_id === product.id);
   if (images.length > 1) {
     const thumbs = node('div', undefined, 'thumbnails');

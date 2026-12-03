@@ -4,3 +4,5 @@
 .header .brand{white-space:nowrap}@media(max-width:700px){.header{gap:.75rem;flex-wrap:wrap}.header nav{order:3;width:100%;margin:0;gap:1.5rem}.cart-button{margin-left:auto}}
 
 @media(max-width:700px){.header{gap:.75rem;flex-wrap:wrap}.header nav{order:3;width:100%;margin:0;gap:1.5rem}.cart-button{margin-left:auto}.header .brand{white-space:nowrap}}
+
+.image-button{overflow:hidden;display:block}.image-button img{display:block;transition:transform .2s ease}.zoom-help{font-size:.875rem;color:#555;margin:.5rem 0}@media(hover:hover){.image-button:hover img{transform:scale(1.6)}}@media(prefers-reduced-motion:reduce){.image-button img{transition:none}}

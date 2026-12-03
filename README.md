@@ -9,7 +9,7 @@ Set `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `AUTHORIZE_LOGIN_ID`, and `AUTHO
 Run the local checks from the copy's root with Node.js:
 
 ```
-node --test tests/cloudflare-cart.test.mjs tests/cloudflare-payments.test.mjs tests/cloudflare-worker.test.mjs
+node --test tests/cloudflare-catalog.test.mjs tests/cloudflare-cart.test.mjs tests/cloudflare-payments.test.mjs tests/cloudflare-worker.test.mjs
 ```
 
 Run `node cloudflare/preview.mjs` from the copy's root to preview the catalog in a temporary local database at `http://127.0.0.1:18765`. Local preview deliberately disables checkout. While it is running, `node tests/browser-smoke.mjs` runs the mobile catalog and cart smoke test when Chrome is available.
