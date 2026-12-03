@@ -23,7 +23,7 @@ function extractFields(html) {
 const sql = value => value == null ? 'NULL' : typeof value === 'number' ? String(value) : `'${String(value).replaceAll("'", "''")}'`;
 const imagesDir = join(root, 'public', 'assets', 'products');
 await mkdir(imagesDir, { recursive: true });
-const products = [], statements = ['-- Sandbox research catalog. Confirm pricing and rights before any real sales.', 'BEGIN TRANSACTION;'];
+const products = [], statements = ['-- Sandbox research catalog. Confirm pricing and rights before any real sales.'];
 for (const [index, item] of requested.entries()) {
   const entry = catalog.products.find(p => p.title.toUpperCase().includes(item.code.toUpperCase()));
   if (!entry) throw new Error(`Product ${item.code} not found in source catalog.`);
@@ -60,7 +60,6 @@ for (const [index, item] of requested.entries()) {
   products.push(record);
   process.stdout.write(`Imported ${item.code}: ${record.variants.length} variants, ${images.length} images\n`);
 }
-statements.push('COMMIT;');
 await writeFile(join(root, 'catalog-seed.sql'), statements.join('\n') + '\n');
 await writeFile(join(root, 'catalog-imported.json'), JSON.stringify({ imported_at: new Date().toISOString(), products }, null, 2) + '\n');
 process.stdout.write(`Catalog ready: ${products.length} products. Verify all prices and policies before real sales.\n`);

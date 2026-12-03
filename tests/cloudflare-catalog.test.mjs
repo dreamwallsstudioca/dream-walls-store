@@ -9,7 +9,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'cloudflare');
 test('the imported catalog has 20 unique products, separate variants, and local images', () => {
   const db = new DatabaseSync(':memory:');
   db.exec(readFileSync(join(root, 'schema.sql'), 'utf8'));
-  db.exec(readFileSync(join(root, 'catalog-seed.sql'), 'utf8'));
+  const seed = readFileSync(join(root, 'catalog-seed.sql'), 'utf8');
+  assert.doesNotMatch(seed, /^\s*(BEGIN|COMMIT|ROLLBACK)\b/im, 'D1 rejects transaction control statements');
+  db.exec(seed);
   const products = db.prepare('SELECT * FROM products ORDER BY id').all();
   assert.equal(products.length, 20);
   assert.equal(new Set(products.map(product => product.slug)).size, 20);
