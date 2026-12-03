@@ -5,5 +5,5 @@
   "compatibility_date": "2026-01-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "d1_databases": [ { "binding": "DB", "database_name": "dream-walls-store", "database_id": "04e91b2f-33c1-4ebc-baa7-8b0525797447" } ],
-  "vars": { "PUBLIC_ORIGIN": "https://REPLACE_WITH_DEPLOYED_ORIGIN" }
+  "vars": { "PUBLIC_ORIGIN": "https://dream-walls-cloudflare.dreamwallsca.workers.dev" }
 }
