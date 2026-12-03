@@ -41,11 +41,19 @@ test('sandbox checkout calculates price on server and verifies PayPal capture', 
 });
 
 test('rejects invalid cart and cross-origin checkout', async () => {
-  const env = { DB: database(), PUBLIC_ORIGIN: 'https://store.example' };
+  const env = { DB: database(), PUBLIC_ORIGIN: 'https://store.example', PAYPAL_CLIENT_ID: 'test', PAYPAL_CLIENT_SECRET: 'test' };
   const invalid = await worker.fetch(request('/api/checkout', { provider: 'paypal', customer: { name: 'Test', email: 'test@example.com', address: 'Test address' }, items: [{ variantId: 'unknown', quantity: 1 }] }), env);
   assert.equal(invalid.status, 400);
   const foreign = new Request('https://store.example/api/checkout', { method: 'POST', headers: { origin: 'https://other.example', 'content-type': 'application/json' }, body: '{}' });
   assert.equal((await worker.fetch(foreign, env)).status, 400);
+});
+
+test('unconfigured sandbox checkout does not create an order', async () => {
+  const db = database();
+  const env = { DB: db, PUBLIC_ORIGIN: 'https://store.example' };
+  const response = await worker.fetch(request('/api/checkout', { provider: 'paypal', customer: { name: 'Test', email: 'test@example.com', address: 'Test address' }, items: [{ variantId: 'linen-roll', quantity: 1 }] }), env);
+  assert.equal(response.status, 503);
+  assert.equal((await db.prepare('SELECT count(*) AS total FROM orders').first()).total, 0);
 });
 
 test('Authorize.Net marks an order paid only after verifying the matching transaction', async () => {

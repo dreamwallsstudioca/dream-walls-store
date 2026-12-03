@@ -57,6 +57,10 @@ async function startCheckout(request, env) {
   if (request.headers.get('origin') !== origin) throw bad('Origin not allowed.');
   const body = await readJson(request);
   if (!['paypal', 'authorize'].includes(body?.provider)) throw bad('Choose a payment method.');
+  if ((body.provider === 'paypal' && (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET)) ||
+      (body.provider === 'authorize' && (!env.AUTHORIZE_LOGIN_ID || !env.AUTHORIZE_TRANSACTION_KEY))) {
+    return json({ error: 'Sandbox checkout is not configured yet. Your cart has been kept.' }, 503);
+  }
   const customer = customerFields(body.customer);
   const cart = await getCart(env.DB, body.items);
   const id = crypto.randomUUID();
