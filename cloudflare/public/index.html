@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -10,7 +10,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announcement" aria-label="Store information">
+  <div class="announcement">
     <span><img src="/assets/figma/tag.svg" alt="">Samples available</span>
     <span><img src="/assets/figma/truck.svg" alt="">Premium wallpaper for every space</span>
     <span><img src="/assets/figma/pin.svg" alt="">San Diego installation available</span>
@@ -27,14 +27,14 @@
     </div>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/#catalog">Shop All</a>
-      <details class="nav-menu"><summary>By Color</summary><div class="mega-menu" aria-label="Shop by color">
+      <details class="nav-menu"><summary>By Color</summary><div class="mega-menu">
         <a href="/?color=white#catalog"><img src="/assets/products/pw3021017-1.jpg" alt=""><span>White</span></a>
         <a href="/?color=beige#catalog"><img src="/assets/products/pw255002-1.jpg" alt=""><span>Beige</span></a>
         <a href="/?color=light-gray#catalog"><img src="/assets/products/pw3021010-1.jpg" alt=""><span>Light Gray</span></a>
         <a href="/?color=dark-gray#catalog"><img src="/assets/products/pw3021019-1.jpg" alt=""><span>Dark Gray</span></a>
         <a href="/?color=taupe#catalog"><img src="/assets/products/pw3021014-1.jpg" alt=""><span>Taupe</span></a>
       </div></details>
-      <details class="nav-menu"><summary>By Texture</summary><div class="mega-menu" aria-label="Shop by texture">
+      <details class="nav-menu"><summary>By Texture</summary><div class="mega-menu">
         <a href="/?collection=Linen%20Wallpaper#catalog"><img src="/assets/products/pw3021017-2.jpg" alt=""><span>Linen</span></a>
         <a href="/?collection=Raffia%20Wallpaper#catalog"><img src="/assets/products/pw281164-2.jpg" alt=""><span>Raffia</span></a>
         <a href="/?collection=Grasscloth%20Wallpaper#catalog"><img src="/assets/products/pw323602-2.jpg" alt=""><span>Grasscloth</span></a>
@@ -50,7 +50,7 @@
     <div id="detail" class="section" hidden aria-live="polite"></div>
     <section id="catalog" class="section" aria-labelledby="catalog-title">
       <div class="section-heading"><div><p class="eyebrow">THE WALLPAPER EDIT</p><h2 id="catalog-title">Find your texture</h2></div><p>Explore the collection by color, finish, or name.</p></div>
-      <div class="filters"><label for="search">Search wallpaper<input id="search" type="search" list="suggestions" placeholder="Search by name, color or texture"></label><datalist id="suggestions"></datalist><label for="filter">Collection<select id="filter"><option value="">All collections</option></select></label><label for="color">Color<select id="color"><option value="">All colors</option></select></label></div>
+      <div class="filters"><label>Search wallpaper<input id="search" type="search" list="suggestions" placeholder="Search by name, color or texture"></label><datalist id="suggestions"></datalist><label>Collection<select id="filter"><option value="">All collections</option></select></label><label>Color<select id="color"><option value="">All colors</option></select></label></div>
       <p id="catalog-status" role="status">Loading the collection…</p>
       <div class="grid" id="product-grid"></div>
     </section>
@@ -65,7 +65,7 @@
     </section>
   </main>
   <footer><div><a class="brand" href="/">DREAM WALLS <span>STUDIO</span></a><p>Thoughtful wallpaper for rooms that feel like home.</p></div><div><strong>Need help?</strong><p><a href="mailto:dreamwallsca@gmail.com">Contact us</a></p></div></footer>
-  <dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-header"><h2 id="cart-title">Your cart</h2><button type="button" id="close-cart" aria-label="Close cart">×</button></div><div id="cart-items"></div><p class="total">Subtotal <strong id="cart-total">$0.00</strong></p><button class="primary" type="button" id="checkout-start">Continue to checkout</button><form id="checkout-form" hidden><h3>Contact and delivery</h3><label>Full name<input name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="500" required></textarea></label><fieldset><legend>Test payment method</legend><label><input type="radio" name="provider" value="paypal" checked> PayPal sandbox</label><label><input type="radio" name="provider" value="authorize"> Authorize.Net sandbox</label></fieldset><button class="primary" type="submit">Continue to secure test payment</button></form><p id="checkout-status" role="status" aria-live="polite"></p></dialog>
+  <dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-header"><h2 id="cart-title">Your cart</h2><button type="button" id="close-cart" aria-label="Close cart">×</button></div><div id="cart-items"></div><p class="total">Subtotal <strong id="cart-total">$0.00</strong></p><button class="primary" type="button" id="checkout-start">Continue to checkout</button><form id="checkout-form" hidden><h3>Contact and delivery</h3><label>Full name<input type="text" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="500" required></textarea></label><fieldset><legend>Test payment method</legend><label><input type="radio" name="provider" value="paypal" checked> PayPal sandbox</label><label><input type="radio" name="provider" value="authorize"> Authorize.Net sandbox</label></fieldset><button class="primary" type="submit">Continue to secure test payment</button></form><p id="checkout-status" role="status" aria-live="polite"></p></dialog>
   <dialog id="zoom" aria-label="Enlarged wallpaper image"><button id="close-zoom" type="button" aria-label="Close image">×</button><img id="zoom-image" src="/assets/product-placeholder.svg" alt=""></dialog>
 </body>
 </html>
