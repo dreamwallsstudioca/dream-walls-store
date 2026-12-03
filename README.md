@@ -1,4 +1,4 @@
-# Dream Walls Studio
+﻿# Dream Walls Studio
 
 A PHP and MySQL wallpaper storefront with a custom shopping cart, server-rendered product catalog, and sandbox payment integrations. The existing Dream Walls design is preserved.
 
@@ -46,4 +46,3 @@ The provider response verification fixtures can be run without credentials:
 ```
 
 For a full payment test, use sandbox accounts as described in `PAYMENTS.md`. To verify the dynamic catalog, add or change a product in MySQL and reload the page; PHP renders the updated data.
-
