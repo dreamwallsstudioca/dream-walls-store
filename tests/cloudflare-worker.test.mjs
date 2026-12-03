@@ -102,3 +102,13 @@ test('old and www addresses redirect to the primary domain and preserve product 
     assert.equal(response.headers.get('location'), 'https://dreamwallstudiostore.com/products/linen?ref=test');
   }
 });
+
+test('newsletter saves normalized emails once and rejects invalid or cross-origin requests', async () => {
+  const db = database(), env = { DB: db, PUBLIC_ORIGIN: 'https://store.example' };
+  assert.equal((await worker.fetch(request('/api/subscriptions', { email: ' HELLO@example.com ' }), env)).status, 201);
+  assert.equal((await worker.fetch(request('/api/subscriptions', { email: 'hello@example.com' }), env)).status, 201);
+  assert.equal((await db.prepare('SELECT count(*) AS total FROM subscriptions').first()).total, 1);
+  assert.equal((await worker.fetch(request('/api/subscriptions', { email: 'bad address' }), env)).status, 400);
+  const foreign = new Request('https://store.example/api/subscriptions', { method: 'POST', headers: { origin: 'https://other.example', 'content-type': 'application/json' }, body: JSON.stringify({ email: 'other@example.com' }) });
+  assert.equal((await worker.fetch(foreign, env)).status, 400);
+});

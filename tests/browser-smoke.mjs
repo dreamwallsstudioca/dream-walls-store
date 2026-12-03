@@ -31,6 +31,11 @@ try {
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Homepage should fit mobile width');
   assert.equal(await evaluate("document.querySelectorAll('.announcement span').length"), 3);
   assert.equal(await evaluate("document.querySelector('#installation-link').href"), 'https://dreamwallsstudio.com/contact');
+  assert.equal(await evaluate("document.querySelector('#hero-title').textContent"), 'Wallpaper That Transforms Your Space');
+  assert.equal(await evaluate("document.querySelectorAll('.why-item').length"), 4);
+  assert.equal(await evaluate("document.querySelector('#newsletter-email').type"), 'email');
+  const mobileHomeScreenshot = await call('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(tmpdir(), 'dream-walls-mobile-home.png'), Buffer.from(mobileHomeScreenshot.data, 'base64'));
   await evaluate("document.querySelector('.nav-menu summary').click()");
   assert.equal(await evaluate("document.querySelector('.nav-menu').open"), true, 'Color menu should open on mobile');
   await evaluate("document.querySelector('.nav-menu summary').click()");
@@ -61,6 +66,10 @@ try {
   await sleep(300);
   const installationScreenshot = await call('Page.captureScreenshot', { format: 'png' });
   await writeFile(join(tmpdir(), 'dream-walls-installation.png'), Buffer.from(installationScreenshot.data, 'base64'));
+  await evaluate("window.scrollTo(0, document.body.scrollHeight)");
+  await sleep(300);
+  const footerScreenshot = await call('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(tmpdir(), 'dream-walls-footer.png'), Buffer.from(footerScreenshot.data, 'base64'));
   await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await call('Page.navigate', { url: root + '/products/ash-gray-linen-texture-wallpaper-pw3021019' });
   for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#variant')?.options.length === 2")) break; await sleep(200); }

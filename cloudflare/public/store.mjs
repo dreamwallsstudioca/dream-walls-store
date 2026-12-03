@@ -114,6 +114,14 @@ menus.forEach(menu => {
 });
 document.addEventListener('click', event => { if (!event.target.closest('.nav-menu')) menus.forEach(menu => { menu.open = false; }); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); } }); });
+$('#newsletter-form').addEventListener('submit', async event => {
+  event.preventDefault(); const form = event.currentTarget, status = $('#newsletter-status'), button = form.querySelector('button[type=submit]');
+  if (!form.reportValidity()) return;
+  button.disabled = true; status.textContent = 'Subscribing…';
+  try { const result = await post('/api/subscriptions', { email: $('#newsletter-email').value.trim() }); status.textContent = result.message; form.reset(); }
+  catch (error) { status.textContent = error.message || 'Please try again later.'; }
+  finally { button.disabled = false; }
+});
 $('#checkout-form').addEventListener('submit', async event => {
   event.preventDefault(); const form = event.currentTarget, fields = new FormData(form), button = form.querySelector('button[type=submit]'); button.disabled = true;
   $('#checkout-status').textContent = 'Preparing test checkout…';

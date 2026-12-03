@@ -46,7 +46,10 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="hero"><div><p class="eyebrow">A MORE BEAUTIFUL EVERYDAY</p><h1>Walls worth coming home to.</h1><p>Considered textures and timeless tones for spaces that feel like you.</p><a class="primary" href="#catalog">Explore the collection</a></div></section>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow">PREMIUM WALLPAPER FOR EVERY SPACE</p><h1 id="hero-title">Wallpaper That Transforms Your Space</h1><p>Explore thoughtful textures and timeless wallpaper for every room.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Shop Wallpaper</a><a class="hero-outline" href="#catalog">Order Samples</a></div></div>
+      <div class="hero-media"><img src="/assets/figma/hero-figma.png" alt="A bright living room with botanical wallpaper and a cream sofa" fetchpriority="high"></div>
+    </section>
     <div id="detail" class="section" hidden aria-live="polite"></div>
     <section id="catalog" class="section" aria-labelledby="catalog-title">
       <div class="section-heading"><div><p class="eyebrow">THE WALLPAPER EDIT</p><h2 id="catalog-title">Find your texture</h2></div><p>Explore the collection by color, finish, or name.</p></div>
@@ -55,7 +58,6 @@
       <div class="grid" id="product-grid"></div>
     </section>
     <section class="installation" id="installation" aria-labelledby="installation-title">
-      <div class="installation-photo"><img src="/assets/figma/installation.png" alt="A professional smoothing wallpaper onto a wall"></div>
       <div class="installation-copy"><p class="eyebrow">DREAM WALLS STUDIO · SAN DIEGO</p><h2 id="installation-title">Need Professional Wallpaper Installation?</h2><p>Dream Walls Studio provides professional wallpaper installation and wall preparation services in San Diego.</p><a class="installation-cta" id="installation-link" href="https://dreamwallsstudio.com/contact">Request a Quote</a></div>
       <div class="installation-features">
         <div><img src="/assets/figma/tool.svg" alt=""><p><strong>Expert Installation</strong><span>Professional results for your space.</span></p></div>
@@ -63,8 +65,25 @@
         <div><img src="/assets/figma/service-pin.svg" alt=""><p><strong>Serving San Diego</strong><span>Residential and commercial.</span></p></div>
       </div>
     </section>
+    <section class="why-shop section" aria-labelledby="why-title"><p class="eyebrow">THOUGHTFUL FROM START TO FINISH</p><h2 id="why-title">Why Shop With Us</h2><div class="why-grid">
+      <div class="why-item"><img src="/assets/figma/diamond.svg" alt=""><div><h3>Quality Materials</h3><p>Considered wallpaper for beautiful spaces.</p></div></div>
+      <div class="why-item"><img src="/assets/figma/why-tool.svg" alt=""><div><h3>Professional Installation</h3><p>Expert installation available in San Diego.</p></div></div>
+      <div class="why-item"><img src="/assets/figma/lock.svg" alt=""><div><h3>Secure Checkout</h3><p>Secure payment options are coming soon.</p></div></div>
+      <div class="why-item"><img src="/assets/figma/headset.svg" alt=""><div><h3>Personal Support</h3><p>Our team is here to help with your project.</p></div></div>
+    </div></section>
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-image"><img src="/assets/figma/newsletter.png" alt="A softly styled interior with foliage and neutral decor" loading="lazy"></div>
+      <div class="newsletter-copy"><p class="eyebrow">A LITTLE INSPIRATION</p><h2 id="newsletter-title">Get Wallpaper Inspiration</h2><p>Receive new collections, design ideas, and special offers.</p></div>
+      <form id="newsletter-form" class="newsletter-form"><label class="sr-only" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required maxlength="254"><button type="submit">Subscribe</button><p id="newsletter-status" role="status" aria-live="polite"></p></form>
+    </section>
   </main>
-  <footer><div><a class="brand" href="/">DREAM WALLS <span>STUDIO</span></a><p>Thoughtful wallpaper for rooms that feel like home.</p></div><div><strong>Need help?</strong><p><a href="mailto:dreamwallsca@gmail.com">Contact us</a></p></div></footer>
+  <footer class="site-footer"><div class="footer-grid">
+    <div class="footer-about"><a class="header-brand footer-brand" href="/" aria-label="Dream Walls Studio home"><span class="wordmark">DREAM WALLS</span><span class="wordmark-sub">STUDIO</span></a><p>Thoughtful wallpaper and professional installation in San Diego.</p><div class="social-links"><a href="https://www.instagram.com/dreamwallsstudio">Instagram</a><a href="https://www.facebook.com/profile.php?id=61580806046132">Facebook</a><a href="https://www.youtube.com/@DreamWallsStudioSD">YouTube</a></div></div>
+    <div><h2>Shop</h2><a href="/#catalog">All Wallpaper</a><a href="/?collection=Linen%20Wallpaper#catalog">Linen Collection</a><a href="/?collection=Grasscloth%20Wallpaper#catalog">Grasscloth Collection</a><a href="/#catalog">Wallpaper Samples</a></div>
+    <div><h2>Customer Service</h2><a href="mailto:dreamwallsca@gmail.com">Contact Us</a><a href="mailto:dreamwallsca@gmail.com?subject=Shipping%20and%20returns">Shipping &amp; Returns</a><a href="/#installation">Installation Services</a><a href="mailto:dreamwallsca@gmail.com?subject=Wallpaper%20care">Product Care</a></div>
+    <div><h2>About</h2><a href="https://dreamwallsstudio.com/">Our Studio</a><a href="https://dreamwallsstudio.com/services">Services</a><a href="https://dreamwallsstudio.com/gallery">Gallery</a><a href="https://dreamwallsstudio.com/blog">Blog</a></div>
+    <div><h2>Contact</h2><span>San Diego, CA</span><a href="tel:+16197710771">(619)&nbsp;771&#8209;0771</a><a href="mailto:dreamwallsca@gmail.com">dreamwallsca@gmail.com</a></div>
+  </div><div class="legal-footer"><span>© 2026 Dream Walls Studio. All rights reserved.</span><a href="mailto:dreamwallsca@gmail.com?subject=Website%20privacy%20and%20terms">Privacy &amp; terms inquiries</a></div></footer>
   <dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-header"><h2 id="cart-title">Your cart</h2><button type="button" id="close-cart" aria-label="Close cart">×</button></div><div id="cart-items"></div><p class="total">Subtotal <strong id="cart-total">$0.00</strong></p><button class="primary" type="button" id="checkout-start">Continue to checkout</button><form id="checkout-form" hidden><h3>Contact and delivery</h3><label>Full name<input type="text" name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="500" required></textarea></label><fieldset><legend>Test payment method</legend><label><input type="radio" name="provider" value="paypal" checked> PayPal sandbox</label><label><input type="radio" name="provider" value="authorize"> Authorize.Net sandbox</label></fieldset><button class="primary" type="submit">Continue to secure test payment</button></form><p id="checkout-status" role="status" aria-live="polite"></p></dialog>
   <dialog id="zoom" aria-label="Enlarged wallpaper image"><button id="close-zoom" type="button" aria-label="Close image">×</button><img id="zoom-image" src="/assets/product-placeholder.svg" alt=""></dialog>
 </body>

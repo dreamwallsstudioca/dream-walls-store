@@ -111,6 +111,13 @@ export default {
       }
       if (url.pathname === '/api/checkout' && request.method === 'POST') return await startCheckout(request, env);
       if (url.pathname === '/api/checkout/verify' && request.method === 'POST') return await verifyCheckout(request, env);
+      if (url.pathname === '/api/subscriptions' && request.method === 'POST') {
+        if (request.headers.get('origin') !== configuredOrigin(env)) throw bad('Origin not allowed.');
+        const body = await readJson(request), email = textField(body?.email, 254).toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw bad('Please provide a valid email address.');
+        await env.DB.prepare('INSERT INTO subscriptions (email) VALUES (?) ON CONFLICT(email) DO NOTHING').bind(email).run();
+        return json({ message: 'Thank you for subscribing.' }, 201);
+      }
       if (url.pathname.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
       if (url.pathname === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       if (url.pathname === '/sitemap.xml') {
@@ -133,9 +140,7 @@ export default {
         const initialDetail = `<div id="detail" class="section" aria-live="polite"><div class="product-detail"><img src="${escapeHtml(image)}" alt="${escapeHtml(alt)}"><div><h1>${escapeHtml(product.name)}</h1><p>${escapeHtml(description)}</p><dl class="specs">${specList}</dl></div></div></div>`;
         page = page.replace('<title>Dream Walls Studio | Textured Wallpaper</title>', `<title>${escapeHtml(title)}</title><link rel="canonical" href="${escapeHtml(url.origin + '/products/' + product.slug)}">`)
           .replace('<meta name="description" content="Explore textured wallpapers and order a sample from Dream Walls Studio.">', `<meta name="description" content="${escapeHtml(description)}">`)
-          .replace('<section class="hero" id="hero">', '<div class="hero" id="hero" hidden>')
-          .replace('<h1>Walls worth coming home to.</h1>', '<p class="hero-title">Walls worth coming home to.</p>')
-          .replace('href="#catalog">Explore the collection</a></div></section>', 'href="#catalog">Explore the collection</a></div></div>')
+          .replace(/<section class="hero" id="hero"[^>]*>[\s\S]*?<\/section>/, '<div id="hero" hidden></div>')
           .replace('<div id="detail" class="section" hidden aria-live="polite"></div>', initialDetail);
         return new Response(page, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' } });
       }
