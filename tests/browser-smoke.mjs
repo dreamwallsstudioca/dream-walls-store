@@ -26,11 +26,42 @@ try {
   await call('Page.enable');
   await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await call('Page.navigate', { url: root + '/' });
-  for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#catalog-status')?.textContent.includes('20 wallpapers')")) break; await sleep(200); }
-  assert.equal(await evaluate("document.querySelectorAll('#product-grid .card').length"), 20);
+  for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#catalog-status')?.textContent.includes('21 wallpapers')")) break; await sleep(200); }
+  assert.equal(await evaluate("document.querySelectorAll('#product-grid .card').length"), 21);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Homepage should fit mobile width');
+  assert.equal(await evaluate("document.querySelectorAll('.announcement span').length"), 3);
+  assert.equal(await evaluate("document.querySelector('#installation-link').href"), 'https://dreamwallsstudio.com/contact');
+  await evaluate("document.querySelector('.nav-menu summary').click()");
+  assert.equal(await evaluate("document.querySelector('.nav-menu').open"), true, 'Color menu should open on mobile');
+  await evaluate("document.querySelector('.nav-menu summary').click()");
+  await evaluate("document.querySelector('#header-query').value='grasscloth'; document.querySelector('#header-search').requestSubmit()");
+  assert.ok(await evaluate("document.querySelectorAll('#product-grid .card').length") < 21, 'Header search should filter products');
+  await evaluate("document.querySelector('#header-query').value=''; document.querySelector('#header-search').requestSubmit()");
+  await call('Page.navigate', { url: root + '/?collection=Tweed%20Wallpaper#catalog' });
+  for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#filter')?.value === 'Tweed Wallpaper'")) break; await sleep(200); }
+  assert.equal(await evaluate("document.querySelector('#filter').value"), 'Tweed Wallpaper');
+  assert.ok(await evaluate("document.querySelectorAll('#product-grid .card').length") > 0, 'Texture link should show matching products');
+  await call('Page.navigate', { url: root + '/?color=white#catalog' });
+  for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#color')?.value === '@white'")) break; await sleep(200); }
+  assert.equal(await evaluate("document.querySelector('#color').value"), '@white');
+  assert.ok(await evaluate("document.querySelectorAll('#product-grid .card').length") > 0, 'Color link should show matching products');
+  await call('Page.navigate', { url: root + '/?color=taupe#catalog' });
+  for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#color')?.value === '@taupe'")) break; await sleep(200); }
+  assert.equal(await evaluate("document.querySelectorAll('#product-grid .card').length"), 1, 'Taupe category should have a product');
   await evaluate("document.querySelector('#search').value='grasscloth'; document.querySelector('#search').dispatchEvent(new Event('input'))");
-  assert.ok(await evaluate("document.querySelectorAll('#product-grid .card').length") < 20, 'Search should filter products');
+  assert.ok(await evaluate("document.querySelectorAll('#product-grid .card').length") < 21, 'Search should filter products');
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await call('Page.navigate', { url: root + '/' });
+  for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#catalog-status')?.textContent.includes('21 wallpapers')")) break; await sleep(200); }
+  await evaluate("document.querySelector('.nav-menu summary').click()");
+  assert.equal(await evaluate("document.querySelectorAll('.nav-menu[open] .mega-menu a').length"), 5);
+  const menuScreenshot = await call('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(tmpdir(), 'dream-walls-desktop-menu.png'), Buffer.from(menuScreenshot.data, 'base64'));
+  await evaluate("document.querySelector('.nav-menu summary').click(); document.querySelector('#installation').scrollIntoView()");
+  await sleep(300);
+  const installationScreenshot = await call('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(tmpdir(), 'dream-walls-installation.png'), Buffer.from(installationScreenshot.data, 'base64'));
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await call('Page.navigate', { url: root + '/products/ash-gray-linen-texture-wallpaper-pw3021019' });
   for (let i = 0; i < 60; i++) { if (await evaluate("document.querySelector('#variant')?.options.length === 2")) break; await sleep(200); }
   assert.equal(await evaluate("document.querySelector('#variant')?.options.length"), 2);

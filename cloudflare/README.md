@@ -1,6 +1,6 @@
 # Cloudflare store — work in progress
 
-This separate copy is being migrated to Cloudflare Workers and D1. The original PHP/MySQL store is unchanged. The catalog contains 20 imported products, each with three photographs, factual specifications and sample/roll variants. Data and prices were fetched from the reference catalog for sandbox demonstration and must be verified before real sales. The real sandbox provider tests and production hosting setup remain incomplete.
+This separate copy is being migrated to Cloudflare Workers and D1. The original PHP/MySQL store is unchanged. The catalog contains 21 imported products, each with three photographs, factual specifications and sample/roll variants. Data and prices were fetched from the reference catalog for sandbox demonstration and must be verified before real sales. The real sandbox provider tests and production hosting setup remain incomplete.
 
 The Worker is sandbox-only and requires a D1 database bound as `DB`, static assets bound as `ASSETS`, and a canonical HTTPS `PUBLIC_ORIGIN`. The project configuration refers to its Cloudflare D1 database and deployment URL. For a different Cloudflare account or domain, create a new D1 database, change the database ID and public origin, and apply `schema.sql`, then `catalog-seed.sql`. The seed is a snapshot, not a live inventory service. Product details and sale prices may change at the reference site and must be reviewed before use.
 

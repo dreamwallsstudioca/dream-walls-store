@@ -6,3 +6,44 @@
 @media(max-width:700px){.header{gap:.75rem;flex-wrap:wrap}.header nav{order:3;width:100%;margin:0;gap:1.5rem}.cart-button{margin-left:auto}.header .brand{white-space:nowrap}}
 
 .image-button{overflow:hidden;display:block}.image-button img{display:block;transition:transform .2s ease}.zoom-help{font-size:.875rem;color:#555;margin:.5rem 0}@media(hover:hover){.image-button:hover img{transform:scale(1.6)}}@media(prefers-reduced-motion:reduce){.image-button img{transition:none}}
+
+/* The Figma wordmark and service strip, adapted to the live storefront. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.announcement{min-height:38px;display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,95px);padding:8px 5%;background:#eee9e1;color:#171613;font-size:.75rem;letter-spacing:.01em}
+.announcement span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.announcement img,.header-search img,.cart-button img,.installation-features img{display:block;flex:none}
+.site-header{position:relative;z-index:10;background:#fff;border-bottom:1px solid #e6e2dc}
+.header-main{max-width:1500px;min-height:105px;margin:0 auto;padding:18px 5%;display:grid;grid-template-columns:minmax(220px,1fr) minmax(230px,390px) auto;align-items:center;gap:28px}
+.header-brand{justify-self:start;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#171613;line-height:1}
+.wordmark{font-family:Tinos,Georgia,serif;font-size:clamp(1.35rem,2vw,1.75rem);font-weight:400;letter-spacing:.075em;white-space:nowrap}
+.wordmark-sub{font-size:.57rem;font-weight:600;letter-spacing:.46em;padding-left:.46em;margin-top:7px}
+.brand-caption{font-size:.65rem;color:#777168;letter-spacing:.08em;text-transform:uppercase;margin-top:11px;white-space:nowrap}
+.header-search{height:43px;display:flex;align-items:center;border:1px solid #d6d0c7;background:#f8f7f4}
+.header-search button{height:100%;padding:0 12px 0 14px;border:0;background:transparent}
+.header-main .header-search input[type=search]{min-width:0;width:100%;height:100%;display:block;padding:0 12px 0 0;margin:0;border:0;outline:0;background:transparent;font-size:.84rem}
+.header-search:focus-within{outline:2px solid #786036;outline-offset:2px}
+.cart-button{position:relative;padding:8px 10px 7px 5px;border:0;background:transparent;color:#171613}
+.cart-button #cart-count{position:absolute;right:0;top:0;min-width:18px;height:18px;padding:0 4px;border-radius:50%;background:#786036;color:#fff;font-size:.65rem;line-height:18px;text-align:center}
+.site-nav{position:relative;display:flex;align-items:stretch;justify-content:center;gap:clamp(18px,3.2vw,52px);min-height:52px;padding:0 5%;border-top:1px solid #f3f1ed}
+.site-nav>a,.site-nav summary{display:flex;align-items:center;min-height:52px;text-decoration:none;font-size:.88rem;color:#292724;white-space:nowrap;cursor:pointer}
+.site-nav>a:hover,.site-nav summary:hover,.nav-menu[open] summary{color:#786036}
+.nav-menu summary{list-style:none}.nav-menu summary::-webkit-details-marker{display:none}
+.mega-menu{position:absolute;top:100%;left:3%;right:3%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);padding:clamp(20px,3vw,44px);background:#f7f6f3;box-shadow:0 16px 30px #0002;z-index:11}
+.mega-menu a{position:relative;display:block;overflow:hidden;text-decoration:none;background:#dedbd5}
+.mega-menu a:after{content:"";position:absolute;inset:0;background:#0002;pointer-events:none}
+.mega-menu img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .25s ease}
+.mega-menu a:hover img{transform:scale(1.03)}
+.mega-menu span{position:absolute;z-index:1;left:5px;right:5px;top:50%;transform:translateY(-50%);text-align:center;color:white;font:400 clamp(1.1rem,2.2vw,2rem)/1.15 Georgia,serif;text-shadow:0 1px 7px #0009}
+.installation{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) minmax(190px,22%);background:#f4f2ee;align-items:stretch}
+.installation-photo{min-height:280px;overflow:hidden}.installation-photo>img{display:block;width:100%;height:100%;object-fit:cover}
+.installation-copy{align-self:center;padding:38px clamp(24px,3vw,48px)}
+.installation-copy h2{font:700 clamp(1.65rem,2.5vw,2.3rem)/1.14 Tinos,Georgia,serif;margin:12px 0;color:#171613}
+.installation-copy>p:not(.eyebrow){max-width:34rem;color:#484642;margin:0 0 22px}
+.installation-cta{display:inline-flex;align-items:center;justify-content:center;background:#786036;border:1px solid #786036;color:white;text-decoration:none;padding:.85rem 1.5rem;font-size:.9rem;font-weight:600}
+.installation-cta:hover{background:#5d4928}
+.installation-features{align-self:center;display:grid;gap:20px;padding:30px 24px 30px 0}
+.installation-features>div{display:flex;gap:16px;align-items:flex-start}
+.installation-features p{margin:0;font-size:.82rem;line-height:1.4}.installation-features strong,.installation-features span{display:block}.installation-features span{color:#59564f;margin-top:3px}
+@media(max-width:900px){.header-main{gap:18px}.installation{grid-template-columns:42% 58%}.installation-photo{grid-row:span 2}.installation-copy{padding-bottom:15px}.installation-features{grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 24px 30px;gap:12px}.installation-features>div{display:block}.installation-features img{margin-bottom:8px}}
+@media(max-width:650px){.announcement{gap:10px;justify-content:center;flex-wrap:wrap;font-size:.69rem}.announcement span{white-space:normal}.header-main{grid-template-columns:1fr auto;gap:14px;padding:16px 5%}.header-brand{justify-self:start}.wordmark{font-size:1.4rem}.brand-caption{font-size:.58rem}.header-search{grid-column:1/-1;grid-row:2;width:100%}.cart-button{grid-column:2;grid-row:1}.site-nav{gap:20px;justify-content:flex-start;flex-wrap:wrap;padding:0 5%;min-height:46px}.site-nav>a,.site-nav summary{min-height:46px;font-size:.82rem}.mega-menu{left:0;right:0;grid-template-columns:repeat(2,minmax(0,1fr));max-height:60vh;overflow:auto;gap:12px;padding:18px}.mega-menu img{aspect-ratio:4/3}.installation{display:block}.installation-photo{height:230px;min-height:0}.installation-copy{padding:32px 6% 20px}.installation-features{display:grid;grid-template-columns:1fr;padding:12px 6% 35px;gap:18px}.installation-features>div{display:flex}.installation-features img{margin:0}}
+@media(prefers-reduced-motion:reduce){.mega-menu img{transition:none}}

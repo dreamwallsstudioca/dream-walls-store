@@ -10,11 +10,40 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announcement">Thoughtful textures for beautiful spaces</div>
-  <header class="header">
-    <a class="brand" href="/" aria-label="Dream Walls Studio home">DREAM WALLS <span>STUDIO</span></a>
-    <nav aria-label="Main navigation"><a href="/#catalog">Shop wallpaper</a><a href="mailto:dreamwallsca@gmail.com">Contact</a></nav>
-    <button class="cart-button" id="open-cart" type="button">Cart <span id="cart-count">0</span></button>
+  <div class="announcement" aria-label="Store information">
+    <span><img src="/assets/figma/tag.svg" alt="">Samples available</span>
+    <span><img src="/assets/figma/truck.svg" alt="">Premium wallpaper for every space</span>
+    <span><img src="/assets/figma/pin.svg" alt="">San Diego installation available</span>
+  </div>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="header-brand" href="/" aria-label="Dream Walls Studio home"><span class="wordmark">DREAM WALLS</span><span class="wordmark-sub">STUDIO</span><span class="brand-caption">Wallpaper showroom · San Diego</span></a>
+      <form class="header-search" id="header-search" role="search" action="/" method="get">
+        <label class="sr-only" for="header-query">Search wallpaper</label>
+        <button type="submit" aria-label="Search wallpaper"><img src="/assets/figma/search.svg" alt=""></button>
+        <input id="header-query" name="q" type="search" list="suggestions" placeholder="Search wallpaper by style, color, or room…" autocomplete="off">
+      </form>
+      <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping cart"><img src="/assets/figma/cart.svg" alt=""><span id="cart-count">0</span></button>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#catalog">Shop All</a>
+      <details class="nav-menu"><summary>By Color</summary><div class="mega-menu" aria-label="Shop by color">
+        <a href="/?color=white#catalog"><img src="/assets/products/pw3021017-1.jpg" alt=""><span>White</span></a>
+        <a href="/?color=beige#catalog"><img src="/assets/products/pw255002-1.jpg" alt=""><span>Beige</span></a>
+        <a href="/?color=light-gray#catalog"><img src="/assets/products/pw3021010-1.jpg" alt=""><span>Light Gray</span></a>
+        <a href="/?color=dark-gray#catalog"><img src="/assets/products/pw3021019-1.jpg" alt=""><span>Dark Gray</span></a>
+        <a href="/?color=taupe#catalog"><img src="/assets/products/pw3021014-1.jpg" alt=""><span>Taupe</span></a>
+      </div></details>
+      <details class="nav-menu"><summary>By Texture</summary><div class="mega-menu" aria-label="Shop by texture">
+        <a href="/?collection=Linen%20Wallpaper#catalog"><img src="/assets/products/pw3021017-2.jpg" alt=""><span>Linen</span></a>
+        <a href="/?collection=Raffia%20Wallpaper#catalog"><img src="/assets/products/pw281164-2.jpg" alt=""><span>Raffia</span></a>
+        <a href="/?collection=Grasscloth%20Wallpaper#catalog"><img src="/assets/products/pw323602-2.jpg" alt=""><span>Grasscloth</span></a>
+        <a href="/?collection=Limewash%20Wallpaper#catalog"><img src="/assets/products/pw293104-2.jpg" alt=""><span>Limewash</span></a>
+        <a href="/?collection=Tweed%20Wallpaper#catalog"><img src="/assets/products/pw255001-2.jpg" alt=""><span>Tweed</span></a>
+      </div></details>
+      <a href="/#installation">Installation</a>
+      <a href="mailto:dreamwallsca@gmail.com">Contact</a>
+    </nav>
   </header>
   <main id="main">
     <section class="hero" id="hero"><div><p class="eyebrow">A MORE BEAUTIFUL EVERYDAY</p><h1>Walls worth coming home to.</h1><p>Considered textures and timeless tones for spaces that feel like you.</p><a class="primary" href="#catalog">Explore the collection</a></div></section>
@@ -24,6 +53,15 @@
       <div class="filters"><label for="search">Search wallpaper<input id="search" type="search" list="suggestions" placeholder="Search by name, color or texture"></label><datalist id="suggestions"></datalist><label for="filter">Collection<select id="filter"><option value="">All collections</option></select></label><label for="color">Color<select id="color"><option value="">All colors</option></select></label></div>
       <p id="catalog-status" role="status">Loading the collection…</p>
       <div class="grid" id="product-grid"></div>
+    </section>
+    <section class="installation" id="installation" aria-labelledby="installation-title">
+      <div class="installation-photo"><img src="/assets/figma/installation.png" alt="A professional smoothing wallpaper onto a wall"></div>
+      <div class="installation-copy"><p class="eyebrow">DREAM WALLS STUDIO · SAN DIEGO</p><h2 id="installation-title">Need Professional Wallpaper Installation?</h2><p>Dream Walls Studio provides professional wallpaper installation and wall preparation services in San Diego.</p><a class="installation-cta" id="installation-link" href="https://dreamwallsstudio.com/contact">Request a Quote</a></div>
+      <div class="installation-features">
+        <div><img src="/assets/figma/tool.svg" alt=""><p><strong>Expert Installation</strong><span>Professional results for your space.</span></p></div>
+        <div><img src="/assets/figma/shield.svg" alt=""><p><strong>Wall Preparation</strong><span>Proper preparation for lasting beauty.</span></p></div>
+        <div><img src="/assets/figma/service-pin.svg" alt=""><p><strong>Serving San Diego</strong><span>Residential and commercial.</span></p></div>
+      </div>
     </section>
   </main>
   <footer><div><a class="brand" href="/">DREAM WALLS <span>STUDIO</span></a><p>Thoughtful wallpaper for rooms that feel like home.</p></div><div><strong>Need help?</strong><p><a href="mailto:dreamwallsca@gmail.com">Contact us</a></p></div></footer>

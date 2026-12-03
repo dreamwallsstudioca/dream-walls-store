@@ -6,15 +6,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'cloudflare');
-test('the imported catalog has 20 unique products, separate variants, and local images', () => {
+test('the imported catalog has 21 unique products, separate variants, and local images', () => {
   const db = new DatabaseSync(':memory:');
   db.exec(readFileSync(join(root, 'schema.sql'), 'utf8'));
   const seed = readFileSync(join(root, 'catalog-seed.sql'), 'utf8');
   assert.doesNotMatch(seed, /^\s*(BEGIN|COMMIT|ROLLBACK)\b/im, 'D1 rejects transaction control statements');
   db.exec(seed);
   const products = db.prepare('SELECT * FROM products ORDER BY id').all();
-  assert.equal(products.length, 20);
-  assert.equal(new Set(products.map(product => product.slug)).size, 20);
+  assert.equal(products.length, 21);
+  assert.equal(new Set(products.map(product => product.slug)).size, 21);
   for (const product of products) {
     const specs = JSON.parse(product.specifications);
     assert.ok(specs.color && specs.collection && specs.material && specs.size && specs.installation);

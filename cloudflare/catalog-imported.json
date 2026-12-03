@@ -1,5 +1,5 @@
 {
-  "imported_at": "2026-12-03T20:31:35.460Z",
+  "imported_at": "2026-12-03T22:04:52.794Z",
   "products": [
     {
       "id": 1,
@@ -1075,6 +1075,60 @@
         {
           "id": "PW302104",
           "product_id": 20,
+          "label": "Roll 42 in W x 33 ft L / 115 SQ FT",
+          "price_cents": 18000,
+          "active": 1
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "taupe-linen-texture-wallpaper-pw3021014",
+      "name": "Taupe Linen Texture Wallpaper PW3021014",
+      "description": "Taupe wallpaper from the Linen Wallpaper collection, with a textured finish for interior spaces.",
+      "image_url": "/assets/products/pw3021014-1.jpg",
+      "images": [
+        {
+          "position": 0,
+          "image_url": "/assets/products/pw3021014-1.jpg",
+          "alt": "Taupe Linen Texture Wallpaper PW3021014, view 1"
+        },
+        {
+          "position": 1,
+          "image_url": "/assets/products/pw3021014-2.jpg",
+          "alt": "Taupe Linen Texture Wallpaper PW3021014, view 2"
+        },
+        {
+          "position": 2,
+          "image_url": "/assets/products/pw3021014-3.jpg",
+          "alt": "Taupe Linen Texture Wallpaper PW3021014, view 3"
+        }
+      ],
+      "specifications": {
+        "collection": "Linen Wallpaper",
+        "size": "42 in × 33 ft / 115.5 sq ft",
+        "pattern_repeat": "0 in (Random Match)",
+        "material": "Hot Embossed Vinyl on Non-Woven Backing",
+        "color": "Taupe",
+        "pattern_name": "PW3021014",
+        "washable": "Yes",
+        "strippable": "Yes",
+        "wallpaper_type": "Requires wallpaper adhesive (NOT self-adhesive)",
+        "suitable_for": "Living Rooms, Bedrooms, Hallways, Bathrooms, Laundries, Dining Rooms, Home Offices and other interior residential spaces",
+        "installation": "Paste the wall; wallpaper adhesive required."
+      },
+      "source_url": "https://www.plainwallpaper.com/products/taupe-linen-texture-wallpaper-pw3021014",
+      "variants": [
+        {
+          "id": "PW3021014-sample",
+          "product_id": 21,
+          "label": "Sample 7 in x 10 in",
+          "price_cents": 60,
+          "active": 1
+        },
+        {
+          "id": "PW3021014",
+          "product_id": 21,
           "label": "Roll 42 in W x 33 ft L / 115 SQ FT",
           "price_cents": 18000,
           "active": 1

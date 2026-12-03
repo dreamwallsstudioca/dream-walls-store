@@ -7,6 +7,15 @@ const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(state
 function node(tag, text, className) { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; }
 function details(product) { try { return JSON.parse(product.specifications || '{}'); } catch { return {}; } }
 function productVariants(product) { return state.variants.filter(v => v.product_id === product.id); }
+function matchesColorGroup(color, group) {
+  const value = color.toLowerCase();
+  if (group === 'white') return /white|ivory/.test(value);
+  if (group === 'beige') return /beige|cream|natural|sand|greige/.test(value);
+  if (group === 'light-gray') return /gray|grey|greige/.test(value) && !/dark|charcoal|graphite|ash/.test(value);
+  if (group === 'dark-gray') return /dark|charcoal|graphite|ash/.test(value);
+  if (group === 'taupe') return /taupe/.test(value);
+  return true;
+}
 function productImage(product) {
   const image = node('img');
   image.src = product.image_url || '/assets/product-placeholder.svg';
@@ -16,7 +25,7 @@ function productImage(product) {
 }
 function renderCatalog() {
   const search = $('#search').value.trim().toLowerCase(), filter = $('#filter').value, color = $('#color').value;
-  const shown = state.products.filter(p => `${p.name} ${p.description} ${p.specifications}`.toLowerCase().includes(search) && (!filter || details(p).collection === filter) && (!color || details(p).color === color));
+  const shown = state.products.filter(p => `${p.name} ${p.description} ${p.specifications}`.toLowerCase().includes(search) && (!filter || details(p).collection === filter) && (!color || (color.startsWith('@') ? matchesColorGroup(details(p).color || '', color.slice(1)) : details(p).color === color)));
   const grid = $('#product-grid'); grid.replaceChildren();
   for (const product of shown) {
     const variants = productVariants(product), card = node('article', undefined, 'card'), link = node('a');
@@ -71,7 +80,7 @@ function renderCart() {
     controls.insertBefore(node('span', String(quantity)), controls.lastChild); line.append(label, controls); items.append(line);
   }
   if (!count) items.append(node('p', 'Your cart is empty.'));
-  $('#cart-count').textContent = count; $('#cart-total').textContent = money(total); $('#checkout-start').disabled = !count; if (!count) $('#checkout-form').hidden = true;
+  $('#cart-count').textContent = count; $('#open-cart').setAttribute('aria-label', `Open shopping cart, ${count} item${count === 1 ? '' : 's'}`); $('#cart-total').textContent = money(total); $('#checkout-start').disabled = !count; if (!count) $('#checkout-form').hidden = true;
 }
 async function post(url, data) {
   const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -93,6 +102,18 @@ $('#close-cart').addEventListener('click', () => $('#cart-dialog').close());
 $('#close-zoom').addEventListener('click', () => $('#zoom').close());
 $('#checkout-start').addEventListener('click', () => { $('#checkout-form').hidden = false; $('#checkout-form input[name=name]').focus(); });
 $('#search').addEventListener('input', renderCatalog); $('#filter').addEventListener('change', renderCatalog); $('#color').addEventListener('change', renderCatalog);
+$('#header-search').addEventListener('submit', event => {
+  if (location.pathname !== '/') return;
+  event.preventDefault(); $('#search').value = $('#header-query').value.trim(); $('#filter').value = ''; $('#color').value = ''; renderCatalog(); $('#catalog').scrollIntoView({ behavior: 'smooth' });
+});
+const menus = [...document.querySelectorAll('.nav-menu')];
+menus.forEach(menu => {
+  menu.addEventListener('toggle', () => { if (menu.open) menus.filter(other => other !== menu).forEach(other => { other.open = false; }); });
+  menu.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') menu.open = true; });
+  menu.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !menu.contains(document.activeElement)) menu.open = false; });
+});
+document.addEventListener('click', event => { if (!event.target.closest('.nav-menu')) menus.forEach(menu => { menu.open = false; }); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); } }); });
 $('#checkout-form').addEventListener('submit', async event => {
   event.preventDefault(); const form = event.currentTarget, fields = new FormData(form), button = form.querySelector('button[type=submit]'); button.disabled = true;
   $('#checkout-status').textContent = 'Preparing test checkout…';
@@ -113,8 +134,13 @@ try {
   for (const product of state.products) { const option = node('option'); option.value = product.name; $('#suggestions').append(option); }
   const collections = [...new Set(state.products.map(p => details(p).collection).filter(Boolean))].sort();
   for (const collection of collections) { const option = node('option', collection); option.value = collection; $('#filter').append(option); }
+  for (const [value, label] of [['white','White tones'],['beige','Beige tones'],['light-gray','Light gray tones'],['dark-gray','Dark gray tones'],['taupe','Taupe tones']]) { const option = node('option', label); option.value = `@${value}`; $('#color').append(option); }
   const colors = [...new Set(state.products.map(p => details(p).color).filter(Boolean))].sort();
   for (const color of colors) { const option = node('option', color); option.value = color; $('#color').append(option); }
+  const initial = new URLSearchParams(location.search);
+  if (initial.has('q')) { $('#search').value = initial.get('q').slice(0, 200); $('#header-query').value = $('#search').value; }
+  if (initial.has('collection')) $('#filter').value = initial.get('collection');
+  if (initial.has('color')) $('#color').value = `@${initial.get('color')}`;
   renderCatalog(); renderDetail(); renderCart();
   const params = new URLSearchParams(location.search);
   if (params.get('result') === 'return') {
