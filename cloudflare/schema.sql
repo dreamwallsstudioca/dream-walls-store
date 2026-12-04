@@ -28,6 +28,12 @@ CREATE TABLE IF NOT EXISTS product_images (
   PRIMARY KEY (product_id, position)
 );
 
+CREATE TABLE IF NOT EXISTS admin_images (
+  id TEXT PRIMARY KEY,
+  content_type TEXT NOT NULL,
+  data TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,

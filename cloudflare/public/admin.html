@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manage products | Dream Walls Studio</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+  <header><div><a class="brand" href="/">Dream Walls Studio</a><span>Store management</span></div><a href="/">View store</a></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">YOUR SHOWROOM</p><h1>Manage products</h1><p>Add wallpapers, update details and choose what appears in your store.</p></div><button type="button" id="new-product">Add product</button></div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section aria-labelledby="catalog-title"><h2 id="catalog-title">Your catalog</h2><div id="products" class="products"></div></section>
+    <dialog id="editor">
+      <form id="product-form">
+        <div class="dialog-heading"><div><p class="eyebrow">CATALOG</p><h2 id="editor-title">Add product</h2></div><button type="button" id="close-editor" class="secondary" aria-label="Close editor">Close</button></div>
+        <div class="fields">
+          <label>Product name<input type="text" name="name" required maxlength="200"></label>
+          <label>Product URL<input type="text" name="slug" required maxlength="200" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="slug-help"><small id="slug-help">Lowercase letters, numbers and hyphens.</small></label>
+          <label class="wide">Description<textarea name="description" rows="4" maxlength="5000"></textarea></label>
+          <label class="check wide"><input name="active" type="checkbox" checked> Show this product in the store</label>
+        </div>
+        <div class="section-heading"><div><h3>Sizes and prices</h3><p>Enter the price in US dollars.</p></div><button type="button" id="add-variant" class="secondary">Add option</button></div>
+        <div id="variants"></div>
+        <div class="section-heading"><div><h3>Photos</h3><p>The first image is the main photo. Upload JPG, PNG, or WebP, up to 1 MB each, or paste an image URL.</p></div><label class="upload">Upload photo<input id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+        <div id="images"></div><button type="button" id="add-image" class="secondary">Add image URL</button>
+        <div class="section-heading"><div><h3>Product details</h3><p>For example: material, size, color, collection and installation.</p></div><button type="button" id="add-spec" class="secondary">Add detail</button></div>
+        <div id="specs"></div>
+        <p id="editor-status" role="status" aria-live="polite"></p>
+        <div class="actions"><button type="button" id="cancel-editor" class="secondary">Cancel</button><button type="submit">Save product</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

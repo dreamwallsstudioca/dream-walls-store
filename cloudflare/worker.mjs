@@ -1,6 +1,7 @@
 import { calculateCart } from './cart.mjs';
 import { createPayPalOrder, capturePayPalOrder, createAuthorizePage, getAuthorizeTransaction } from './sandbox-providers.mjs';
 import { verifyPayPalCapture, verifyAuthorizeCapture } from './payment-verification.mjs';
+import { authenticate, handleAdmin } from './admin.mjs';
 
 const json = (data, status = 200, extra = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra } });
 const bad = message => Object.assign(new Error(message), { clientError: true });
@@ -102,6 +103,18 @@ export default {
     try {
       if (['dream-walls-cloudflare.dreamwallsca.workers.dev', 'www.dreamwallstudiostore.com'].includes(url.hostname) && env.PUBLIC_ORIGIN === 'https://dreamwallstudiostore.com' && ['GET', 'HEAD'].includes(request.method)) {
         return Response.redirect(`${env.PUBLIC_ORIGIN}${url.pathname}${url.search}`, 301);
+      }
+      if (url.pathname.startsWith('/admin/api/')) return await handleAdmin(request, env, url.pathname);
+      if (url.pathname === '/admin' || url.pathname === '/admin/') {
+        if (!await authenticate(request, env)) return new Response('Administrator sign-in is required or has not been configured.', { status: 403, headers: { 'Cache-Control': 'no-store' } });
+        return env.ASSETS.fetch(new Request(new URL('/admin.html', request.url)));
+      }
+      const media = url.pathname.match(/^\/media\/([0-9a-f-]{36})$/);
+      if (media && ['GET', 'HEAD'].includes(request.method)) {
+        const image = await env.DB.prepare('SELECT content_type, data FROM admin_images WHERE id = ?').bind(media[1]).first();
+        if (!image) return new Response('Not found', { status: 404 });
+        const bytes = Uint8Array.from(atob(image.data), c => c.charCodeAt(0));
+        return new Response(request.method === 'HEAD' ? null : bytes, { headers: { 'Content-Type': image.content_type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable' } });
       }
       if (url.pathname === '/api/catalog' && request.method === 'GET') {
         const products = await env.DB.prepare('SELECT id, slug, name, description, image_url, specifications FROM products WHERE active = 1 ORDER BY id').all();
